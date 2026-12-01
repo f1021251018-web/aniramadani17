@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FDF6EC">
+<title>WordSteps — Small Steps, Big Progress</title>
+
+<style>
+:root {
+  --cream:#FDF6EC;
+  --orange:#E87A24;
+  --green:#5E9E31;
+  --ink:#2D2D2D;
+  --muted:#777;
+  --white:#fff;
+  --line:#f0dfca;
+  --red:#c94b43;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif
+}
+
+button,input {font:inherit}
+
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:15px;
+  padding:12px 18px;
+  font-weight:750;
+  transition:.18s transform,.18s filter
+}
+
+button:hover {
+  filter:brightness(.97);
+  transform:translateY(-1px)
+}
+
+button:focus-visible,input:focus-visible {
+  outline:3px solid #f3b36f;
+  outline-offset:3px
+}
+
+.primary {background:var(--orange);color:white}
+.green {background:var(--green);color:white}
+.light {background:#fff2e2;color:var(--ink)}
+.outline {background:white;border:1px solid var(--line);color:var(--ink)}
+.muted {color:var(--muted)}
+
+.wrap {max-width:980px;margin:auto;padding:20px}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px
+}
+
+.brand {
+  font-weight:900;
+  font-size:1.25rem;
+  color:var(--orange)
+}
+
+.brand span {color:var(--green)}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:0 8px 25px #71451a0b
+}
+
+.center {text-align:center}
+
+.fox {
+  font-size:76px;
+  line-height:1.2;
+  display:inline-block;
+  filter:drop-shadow(0 5px 3px #00000010)
+}
+
+h1,h2,h3,p {margin-top:0}
+
+h1 {
+  font-size:clamp(2rem,6vw,3.2rem);
+  line-height:1.08;
+  margin-bottom:10px
+}
+
+h2 {font-size:1.55rem;margin-bottom:8px}
+h3 {margin-bottom:6px}
+
+.tagline {color:var(--muted);font-size:1.05rem}
+
+.welcome {
+  max-width:600px;
+  margin:7vh auto;
+  padding:34px 24px
+}
+
+.welcome .fox {font-size:104px}
+
+.nickname {
+  display:flex;
+  gap:8px;
+  max-width:380px;
+  margin:20px auto 12px
+}
+
+.nickname input {
+  min-width:0;
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px
+}
+
+.level {border-top:7px solid var(--orange)}
+.level.medium {border-color:#e5b13c}
+.level.hard {border-color:var(--green)}
+.level .symbol {font-size:38px}
+.level button {width:100%;margin-top:12px}
+
+.progress-track {
+  height:11px;
+  background:#f3e8da;
+  border-radius:20px;
+  overflow:hidden
+}
+
+.progress-fill {
+  height:100%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .3s
+}
+
+.stats {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:15px 0
+}
+
+.stat {
+  background:#fff4e7;
+  border-radius:14px;
+  padding:10px 14px;
+  flex:1;
+  min-width:110px
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
+  margin-top:18px
+}
+
+.step {
+  border:1px solid var(--line);
+  background:white;
+  text-align:left;
+  padding:14px;
+  border-radius:16px
+}
+
+.step.locked {opacity:.5;cursor:not-allowed}
+.step.done {border-color:#b8d5a3;background:#f5faef}
+.step strong {display:block}
+.step small {color:var(--muted)}
+
+.flash {
+  max-width:560px;
+  margin:20px auto;
+  text-align:center;
+  padding:26px
+}
+
+.word-art {
+  font-size:86px;
+  background:#fff5e8;
+  border-radius:22px;
+  padding:15px;
+  margin:12px auto;
+  max-width:220px
+}
+
+.word {
+  font-size:2rem;
+  font-weight:900;
+  color:var(--orange);
+  margin:8px
+}
+
+.spelling {letter-spacing:.15em;color:var(--muted)}
+
+.actions {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:20px
+}
+
+.quiz {max-width:650px;margin:20px auto}
+.question-art {font-size:72px;margin:12px}
+
+.prompt {
+  font-weight:900;
+  letter-spacing:.06em;
+  color:var(--orange)
+}
+
+.options {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin-top:20px
+}
+
+.option {
+  background:#fff8f0;
+  border:2px solid var(--line);
+  text-align:left;
+  min-height:58px
+}
+
+.option:disabled {cursor:default;opacity:1}
+.option.correct {background:#eef8e7;border-color:var(--green)}
+.option.wrong {background:#fff0ee;border-color:var(--red)}
+
+.feedback {
+  margin-top:18px;
+  padding:15px;
+  border-radius:16px;
+  text-align:left
+}
+
+.feedback.good {background:#eff8e9}
+.feedback.bad {background:#fff0ed}
+
+.badge {
+  display:inline-block;
+  background:#fff0d9;
+  color:#8a4b12;
+  border-radius:30px;
+  padding:5px 12px;
+  font-size:.85rem;
+  font-weight:800
+}
+
+.hidden {display:none!important}
+
+.row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px
+}
+
+.review-list {padding-left:20px;text-align:left}
+.review-list li {margin:8px 0}
+
+.score {
+  font-size:3.4rem;
+  font-weight:950;
+  color:var(--orange)
+}
+
+.toast {
+  position:fixed;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#2d2d2d;
+  color:white;
+  padding:10px 16px;
+  border-radius:30px;
+  z-index:5;
+  animation:pop .3s
+}
+
+@keyframes pop {
+  from {opacity:0;transform:translate(-50%,-8px)}
+  to {opacity:1;transform:translate(-50%,0)}
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-9px) rotate(-4deg)}
+}
+
+.celebrate {animation:bounce .55s ease 2}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:.85rem;
+  margin:28px 0 8px
+}
+
+@media(max-width:520px) {
+  .wrap {padding:14px}
+  .card {padding:18px}
+  .options {grid-template-columns:1fr}
+  .topbar {align-items:flex-start}
+  .welcome {margin:3vh auto}
+  .word-art {font-size:68px}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="topbar">
+  <div class="brand">🦊 Word<span>Steps</span></div>
+  <div id="userLabel" class="muted"></div>
+</header>
+
+<section id="app"></section>
+
+<footer class="footer">
+  WordSteps · Small Steps, Big Progress · Learn a little every day!
+</footer>
+
+</main>
+
+<script>const raw = {
+easy:[
+["Classroom Objects","🚪 Door|Pintu|d-o-o-r;🪟 Window|Jendela|w-i-n-d-o-w;🪑 Chair|Kursi|c-h-a-i-r;🪵 Table|Meja|t-a-b-l-e;📘 Book|Buku|b-o-o-k;🖊️ Pen|Pulpen|p-e-n;✏️ Pencil|Pensil|p-e-n-c-i-l;🧽 Eraser|Penghapus|e-r-a-s-e-r;📏 Ruler|Penggaris|r-u-l-e-r;🎒 Bag|Tas|b-a-g"],
+
+["Fruits","🍎 Apple|Apel|a-p-p-l-e;🍌 Banana|Pisang|b-a-n-a-n-a;🍊 Orange|Jeruk|o-r-a-n-g-e;🥭 Mango|Mangga|m-a-n-g-o;🍇 Grape|Anggur|g-r-a-p-e;🍉 Watermelon|Semangka|w-a-t-e-r-m-e-l-o-n;🍈 Papaya|Pepaya|p-a-p-a-y-a;🍍 Pineapple|Nanas|p-i-n-e-a-p-p-l-e;🍓 Strawberry|Stroberi|s-t-r-a-w-b-e-r-r-y;🍈 Melon|Melon|m-e-l-o-n"],
+
+["Animals","🐱 Cat|Kucing|c-a-t;🐶 Dog|Anjing|d-o-g;🐦 Bird|Burung|b-i-r-d;🐟 Fish|Ikan|f-i-s-h;🐄 Cow|Sapi|c-o-w;🐐 Goat|Kambing|g-o-a-t;🐔 Chicken|Ayam|c-h-i-c-k-e-n;🦆 Duck|Bebek|d-u-c-k;🐰 Rabbit|Kelinci|r-a-b-b-i-t;🐴 Horse|Kuda|h-o-r-s-e"],
+
+["Colors & Shapes","🔴 Red|Merah|r-e-d;🔵 Blue|Biru|b-l-u-e;🟢 Green|Hijau|g-r-e-e-n;🟡 Yellow|Kuning|y-e-l-l-o-w;⚫ Black|Hitam|b-l-a-c-k;⚪ White|Putih|w-h-i-t-e;⭕ Circle|Lingkaran|c-i-r-c-l-e;🟦 Square|Persegi|s-q-u-a-r-e;🔺 Triangle|Segitiga|t-r-i-a-n-g-l-e;⭐ Star|Bintang|s-t-a-r"],
+
+["Family Members","👨 Father|Ayah|f-a-t-h-e-r;👩 Mother|Ibu|m-o-t-h-e-r;👦 Brother|Saudara laki-laki|b-r-o-t-h-e-r;👧 Sister|Saudara perempuan|s-i-s-t-e-r;👴 Grandfather|Kakek|g-r-a-n-d-f-a-t-h-e-r;👵 Grandmother|Nenek|g-r-a-n-d-m-o-t-h-e-r;👨 Uncle|Paman|u-n-c-l-e;👩 Aunt|Bibi|a-u-n-t;👶 Baby|Bayi|b-a-b-y;🧑 Cousin|Sepupu|c-o-u-s-i-n"],
+
+["Parts of the Body","🙂 Head|Kepala|h-e-a-d;👁️ Eye|Mata|e-y-e;👃 Nose|Hidung|n-o-s-e;👄 Mouth|Mulut|m-o-u-t-h;👂 Ear|Telinga|e-a-r;✋ Hand|Tangan|h-a-n-d;🦶 Foot|Kaki|f-o-o-t;💇 Hair|Rambut|h-a-i-r;☝️ Finger|Jari tangan|f-i-n-g-e-r;🦷 Tooth|Gigi|t-o-o-t-h"],
+
+["Food & Drinks","🍚 Rice|Nasi|r-i-c-e;🍞 Bread|Roti|b-r-e-a-d;🥚 Egg|Telur|e-g-g;🥩 Meat|Daging|m-e-a-t;🍜 Noodle|Mie|n-o-o-d-l-e;🎂 Cake|Kue|c-a-k-e;💧 Water|Air|w-a-t-e-r;🥛 Milk|Susu|m-i-l-k;🍵 Tea|Teh|t-e-a;🧃 Juice|Jus|j-u-i-c-e"],
+
+["Clothes","👔 Shirt|Kemeja|s-h-i-r-t;👕 T-shirt|Kaos|t-s-h-i-r-t;👖 Pants|Celana panjang|p-a-n-t-s;👗 Skirt|Rok|s-k-i-r-t;👗 Dress|Gaun|d-r-e-s-s;👟 Shoes|Sepatu|s-h-o-e-s;🧦 Socks|Kaus kaki|s-o-c-k-s;🧢 Hat|Topi|h-a-t;🧥 Jacket|Jaket|j-a-c-k-e-t;🪢 Belt|Ikat pinggang|b-e-l-t"],
+
+["Parts of the House","🛏️ Bedroom|Kamar tidur|b-e-d-r-o-o-m;🛁 Bathroom|Kamar mandi|b-a-t-h-r-o-o-m;🍳 Kitchen|Dapur|k-i-t-c-h-e-n;🛋️ Living room|Ruang tamu|l-i-v-i-n-g r-o-o-m;🚗 Garage|Garasi|g-a-r-a-g-e;🌳 Garden|Taman|g-a-r-d-e-n;🏠 Roof|Atap|r-o-o-f;🟫 Floor|Lantai|f-l-o-o-r;🧱 Wall|Dinding|w-a-l-l;🚪 Gate|Gerbang|g-a-t-e"],
+
+["Transportation","🚗 Car|Mobil|c-a-r;🚌 Bus|Bis|b-u-s;🚲 Bicycle|Sepeda|b-i-c-y-c-l-e;🏍️ Motorcycle|Sepeda motor|m-o-t-o-r-c-y-c-l-e;🚆 Train|Kereta api|t-r-a-i-n;✈️ Airplane|Pesawat terbang|a-i-r-p-l-a-n-e;🛶 Boat|Perahu|b-o-a-t;🚢 Ship|Kapal laut|s-h-i-p;🚕 Taxi|Taksi|t-a-x-i;🚚 Truck|Truk|t-r-u-c-k"]
+],
+
+medium:[
+["School Supplies & Equipment","🧑‍🏫 Whiteboard|Papan tulis putih|w-h-i-t-e-b-o-a-r-d;🎒 Backpack|Tas ransel|b-a-c-k-p-a-c-k;✂️ Scissors|Gunting|s-c-i-s-s-o-r-s;🧴 Glue|Lem|g-l-u-e;🔪 Sharpener|Rautan pensil|s-h-a-r-p-e-n-e-r;🖊️ Marker|Spidol|m-a-r-k-e-r;📖 Dictionary|Kamus|d-i-c-t-i-o-n-a-r-y;🧮 Calculator|Kalkulator|c-a-l-c-u-l-a-t-o-r;🗺️ Map|Peta|m-a-p;🌍 Globe|Bola dunia|g-l-o-b-e"],
+
+["Bedroom & Household Items","🛏️ Pillow|Bantal|p-i-l-l-o-w;🛌 Blanket|Selimut|b-l-a-n-k-e-t;🪞 Mirror|Cermin|m-i-r-r-o-r;💡 Lamp|Lampu|l-a-m-p;🕒 Clock|Jam dinding|c-l-o-c-k;🧻 Towel|Handuk|t-o-w-e-l;🪮 Comb|Sisir|c-o-m-b;🧼 Soap|Sabun|s-o-a-p;🪥 Toothbrush|Sikat gigi|t-o-o-t-h-b-r-u-s-h;☂️ Umbrella|Payung|u-m-b-r-e-l-l-a"],
+
+["Kitchen Utensils","🍽️ Plate|Piring|p-l-a-t-e;🥣 Bowl|Mangkuk|b-o-w-l;🥄 Spoon|Sendok|s-p-o-o-n;🍴 Fork|Garpu|f-o-r-k;🔪 Knife|Pisau|k-n-i-f-e;🥛 Glass|Gelas|g-l-a-s-s;☕ Cup|Cangkir|c-u-p;🔥 Stove|Kompor|s-t-o-v-e;🍳 Frying pan|Wajan penggorengan|f-r-y-i-n-g p-a-n;🧊 Refrigerator|Kulkas|r-e-f-r-i-g-e-r-a-t-o-r"],
+
+["Vegetables","🥕 Carrot|Wortel|c-a-r-r-o-t;🥔 Potato|Kentang|p-o-t-a-t-o;🍅 Tomato|Tomat|t-o-m-a-t-o;🧅 Onion|Bawang merah|o-n-i-o-n;🧄 Garlic|Bawang putih|g-a-r-l-i-c;🥬 Cabbage|Kubis/Kol|c-a-b-b-a-g-e;🥬 Spinach|Bayam|s-p-i-n-a-c-h;🌽 Corn|Jagung|c-o-r-n;🥒 Cucumber|Timun|c-u-c-u-m-b-e-r;🌶️ Chili|Cabai|c-h-i-l-i"],
+
+["Weather & Seasons","☀️ Sunny|Cerah|s-u-n-n-y;🌧️ Rainy|Hujan|r-a-i-n-y;☁️ Cloudy|Berawan|c-l-o-u-d-y;💨 Windy|Berangin|w-i-n-d-y;⛈️ Stormy|Badai|s-t-o-r-m-y;🌫️ Foggy|Berkabut|f-o-g-g-y;🌈 Rainbow|Pelangi|r-a-i-n-b-o-w;⚡ Thunder|Guntur/Petir|t-h-u-n-d-e-r;🏖️ Summer|Musim panas|s-u-m-m-e-r;❄️ Winter|Musim dingin|w-i-n-t-e-r"],
+
+["Public Places","🏥 Hospital|Rumah sakit|h-o-s-p-i-t-a-l;📚 Library|Perpustakaan|l-i-b-r-a-r-y;🛒 Market|Pasar|m-a-r-k-e-t;🕌 Mosque|Masjid|m-o-s-q-u-e;⛪ Church|Gereja|c-h-u-r-c-h;✈️ Airport|Bandara|a-i-r-p-o-r-t;🚉 Station|Stasiun|s-t-a-t-i-o-n;📮 Post office|Kantor pos|p-o-s-t o-f-f-i-c-e;🚓 Police station|Kantor polisi|p-o-l-i-c-e s-t-a-t-i-o-n;🏛️ Museum|Museum|m-u-s-e-u-m"],
+
+["Professions","👩‍🏫 Teacher|Guru|t-e-a-c-h-e-r;👨‍⚕️ Doctor|Dokter|d-o-c-t-o-r;🧑‍⚕️ Nurse|Perawat|n-u-r-s-e;👮 Police officer|Polisi|p-o-l-i-c-e o-f-f-i-c-e-r;🧑‍🚒 Firefighter|Pemadam kebakaran|f-i-r-e-f-i-g-h-t-e-r;👨‍🍳 Chef|Koki|c-h-e-f;🧑‍🌾 Farmer|Petani|f-a-r-m-e-r;🎣 Fisherman|Nelayan|f-i-s-h-e-r-m-a-n;🧑‍✈️ Pilot|Pilot|p-i-l-o-t;🎤 Singer|Penyanyi|s-i-n-g-e-r"],
+
+["Nature & Geography","⛰️ Mountain|Gunung|m-o-u-n-t-a-i-n;🏞️ River|Sungai|r-i-v-e-r;🏖️ Beach|Pantai|b-e-a-c-h;🌳 Forest|Hutan|f-o-r-e-s-t;🏝️ Island|Pulau|i-s-l-a-n-d;🌊 Lake|Danau|l-a-k-e;💦 Waterfall|Air terjun|w-a-t-e-r-f-a-l-l;🏜️ Desert|Gurun|d-e-s-e-r-t;🌋 Volcano|Gunung berapi|v-o-l-c-a-n-o;🌊 Ocean|Samudra|o-c-e-a-n"],
+
+["Daily Action Verbs","⏰ Wake up|Bangun tidur|w-a-k-e u-p;🪥 Brush|Menyikat|b-r-u-s-h;🍽️ Eat|Makan|e-a-t;🥤 Drink|Minum|d-r-i-n-k;📚 Study|Belajar|s-t-u-d-y;✍️ Write|Menulis|w-r-i-t-e;📖 Read|Membaca|r-e-a-d;😴 Sleep|Tidur|s-l-e-e-p;🚶 Walk|Berjalan|w-a-l-k;🏃 Run|Berlari|r-u-n"],
+
+["Time & Calendar","📅 Calendar|Kalender|c-a-l-e-n-d-a-r;🌅 Morning|Pagi|m-o-r-n-i-n-g;🌤️ Afternoon|Siang/Sore|a-f-t-e-r-n-o-o-n;🌆 Evening|Malam awal|e-v-e-n-i-n-g;🌙 Night|Malam|n-i-g-h-t;⏮️ Yesterday|Kemarin|y-e-s-t-e-r-d-a-y;📍 Today|Hari ini|t-o-d-a-y;⏭️ Tomorrow|Besok|t-o-m-o-r-r-o-w;🗓️ Week|Minggu|w-e-e-k;🗓️ Month|Bulan|m-o-n-t-h"]
+],hard:[
+["Feelings & Emotions","😊 Happy|Bahagia;😢 Sad|Sedih;😠 Angry|Marah;😨 Scared|Takut;🤩 Excited|Bersemangat;😬 Nervous|Gugup;🥇 Proud|Bangga;😞 Disappointed|Kecewa;😕 Confused|Bingung;😲 Surprised|Terkejut"],
+
+["Personality & Adjectives","🦁 Brave|Berani;🤝 Honest|Jujur;🙏 Polite|Sopan;📚 Diligent|Rajin;🛋️ Lazy|Malas;🎁 Generous|Dermawan;🧠 Clever|Pintar/Cerdik;😊 Friendly|Ramah;👀 Careful|Hati-hati;🧘 Patient|Sabar"],
+
+["Technology & Gadgets","🖥️ Computer|Komputer;📱 Smartphone|Ponsel pintar;⌨️ Keyboard|Papan ketik;🖥️ Screen|Layar;🔌 Charger|Pengisi daya;🎧 Headphones|Headphone;🌐 Internet|Internet;🔒 Password|Kata sandi;💻 Website|Situs web;📲 Application|Aplikasi"],
+
+["Health & Illness","🤕 Headache|Sakit kepala;🦷 Toothache|Sakit gigi;🤢 Stomachache|Sakit perut;🤒 Fever|Demam;😷 Cough|Batuk;🤧 Flu|Flu/Pilek;💊 Medicine|Obat;🩹 Bandage|Perban/Plester;💚 Healthy|Sehat;🧑‍⚕️ Patient|Pasien"],
+
+["Hobbies & Sports","🏊 Swimming|Berenang;🚴 Cycling|Bersepeda;🎨 Painting|Melukis;🌱 Gardening|Berkebun;📷 Photography|Fotografi;🏸 Badminton|Bulu tangkis;🏀 Basketball|Bola basket;⚽ Football|Sepak bola;♟️ Chess|Catur;🥾 Hiking|Mendaki gunung"],
+
+["Wild Animals & Insects","🦊 Fox|Rubah;🦁 Lion|Singa;🐯 Tiger|Harimau;🐘 Elephant|Gajah;🦒 Giraffe|Jerapah;🐊 Crocodile|Buaya;🦋 Butterfly|Kupu-kupu;🦟 Mosquito|Nyamuk;🐜 Ant|Semut;🐝 Bee|Lebah"],
+
+["Environment & Earth","🏭 Pollution|Polusi;♻️ Recycle|Daur ulang;🗑️ Garbage|Sampah;💡 Electricity|Listrik;⚡ Energy|Energi;🌊 Flood|Banjir;🌏 Earthquake|Gempa bumi;🛡️ Protect|Melindungi;🌱 Plant|Menanam;🧹 Clean|Bersih"],
+
+["Social & Communication Verbs","🗣️ Explain|Menjelaskan;💬 Discuss|Berdiskusi;👍 Agree|Setuju;👎 Disagree|Tidak setuju;🤞 Promise|Berjanji;💛 Forgive|Memaafkan;🤲 Help|Membantu;🎁 Share|Berbagi;✉️ Invite|Mengundang;🙏 Thank|Berterima kasih"],
+
+["Directions & Prepositions","↔️ Between|Di antara;🔙 Behind|Di belakang;⬆️ In front of|Di depan;↔️ Beside|Di samping;🔝 Above|Di atas;⬇️ Under|Di bawah;📦 Inside|Di dalam;🚪 Outside|Di luar;⬅️ Turn left|Belok kiri;➡️ Turn right|Belok kanan"],
+
+["Academic & Achievement","📚 Knowledge|Pengetahuan;✍️ Practice|Latihan;🔤 Vocabulary|Kosakata;🗣️ Pronunciation|Pelafalan;📝 Spelling|Ejaan;💡 Meaning|Arti/Makna;📄 Sentence|Kalimat;❌ Mistake|Kesalahan;📈 Improve|Meningkatkan;🏆 Success|Kesuksesan"]
+]};
+
+const hardSentences = [
+[
+"I feel ______ when I get a good result.",
+"She felt ______ when her pet ran away.",
+"He was ______ because someone broke his toy.",
+"The little child is ______ of the dark.",
+"We are ______ about our school trip.",
+"I feel ______ before speaking in front of the class.",
+"She felt ______ after winning the English competition.",
+"He was ______ because the event was cancelled.",
+"I am ______ because I do not understand this question.",
+"Everyone was ______ by the birthday surprise."
+],
+[
+"The firefighter was ______ when he entered the building to help.",
+"Please be ______ and tell the truth.",
+"It is ______ to say 'please' and 'thank you'.",
+"A ______ student studies every day.",
+"Do not be ______; help your parents at home.",
+"The ______ woman shared her food with others.",
+"The ______ student solved the difficult puzzle.",
+"Our new classmate is very ______ and kind.",
+"Be ______ when you cross the busy street.",
+"Please be ______ and wait for your turn."
+],
+[
+"I use a ______ to do my schoolwork.",
+"My ______ can make calls and take photos.",
+"I type letters using a ______.",
+"The picture appears on the computer ______.",
+"My phone needs a ______ because its battery is low.",
+"I listen to music with my ______.",
+"We use the ______ to find information online.",
+"Never share your account ______ with strangers.",
+"I read the school news on its ______.",
+"I use an English learning ______ on my phone."
+],
+[
+"I have a ______, so my head hurts.",
+"My ______ hurts when I eat sweets.",
+"She has a ______ after eating too much.",
+"His body is hot because he has a ______.",
+"Cover your mouth when you ______.",
+"I have a ______ and a runny nose.",
+"The doctor gave me ______ to help me get better.",
+"Put a ______ on the small cut.",
+"Eating healthy food helps us stay ______.",
+"The doctor speaks to each ______."
+],
+[
+"I enjoy ______ in the swimming pool.",
+"My brother goes ______ to school on his bicycle.",
+"She likes ______ pictures with watercolors.",
+"My grandmother enjoys ______ in her garden.",
+"He uses a camera for ______.",
+"We play ______ with rackets and a shuttlecock.",
+"They play ______ and throw the ball into a hoop.",
+"Our team plays ______ with a round ball.",
+"We play ______ using black and white pieces.",
+"We go ______ on the hill at the weekend."
+],
+[
+"A ______ has a bushy tail and looks clever.",
+"The ______ is known as the king of the jungle.",
+"A ______ has black and orange stripes.",
+"An ______ has a long trunk and big ears.",
+"A ______ has a very long neck.",
+"A ______ has a long body and sharp teeth.",
+"A ______ has colorful wings.",
+"A ______ can bite and make your skin itchy.",
+"An ______ is a very small insect that lives in a colony.",
+"A ______ makes honey."
+],
+[
+"Smoke from cars can cause air ______.",
+"We should ______ paper and plastic to reduce waste.",
+"Please put your ______ in the bin.",
+"Lights use ______ to work.",
+"The sun gives us heat and ______.",
+"Heavy rain can cause a ______ in the village.",
+"An ______ can make the ground shake.",
+"We must ______ animals and nature.",
+"We ______ trees in the school garden.",
+"Please keep the classroom ______."
+],
+[
+"Can you ______ the rules to the new student?",
+"The students ______ their ideas in a group.",
+"I ______ with your answer because it is correct.",
+"I ______ with that idea because it is unfair.",
+"I ______ to help my friend tomorrow.",
+"It is kind to ______ someone who says sorry.",
+"I always ______ my friends with their homework.",
+"Please ______ your snacks with your classmates.",
+"We will ______ our teacher to the event.",
+"Remember to ______ your parents for their help."
+],
+[
+"The library is ______ the bank and the school.",
+"The bicycle is ______ the tree.",
+"The teacher is standing ______ the class.",
+"The small shop is ______ the post office.",
+"The clock is ______ the door.",
+"My shoes are ______ the bed.",
+"The keys are ______ the bag.",
+"The children are playing ______ the house.",
+"At the next street, ______ to reach the library.",
+"At the corner, ______ to go to the market."
+],
+[
+"Reading books gives us useful ______.",
+"You need more ______ to become better at English.",
+"I learn new ______ every week.",
+"Good ______ helps people understand your speech.",
+"Check the ______ of each word.",
+"What is the ______ of this new word?",
+"Please write one ______ about your family.",
+"It is okay to make a ______ when learning.",
+"I want to ______ my English skills.",
+"Finishing the project was a great ______."
+]
+];const levels = ["easy","medium","hard"];
+
+const titles = {
+  easy:"Easy",
+  medium:"Medium",
+  hard:"Hard"
+};
+
+const icons = {
+  easy:"🌱",
+  medium:"🚀",
+  hard:"🏆"
+};
+
+const data = {};
+
+for(const level of levels){
+ data[level]=raw[level].map((step,si)=>{
+  const [topic,entries]=step;
+
+  const words=entries.split(";").map((entry,wi)=>{
+   const parts=entry.split("|");
+
+   if(level!=="hard"){
+    const first=parts[0].trim();
+    const sp=parts[2]||parts[0].trim().split(" ").join(" - ");
+    const match=first.match(/^(\S+)\s+(.+)$/);
+
+    return {
+      emoji:match?match[1]:"📘",
+      word:match?match[2]:first,
+      meaning:parts[1],
+      spelling:sp,
+      sentence:null
+    };
+   }
+
+   const match=parts[0].trim().match(/^(\S+)\s+(.+)$/);
+
+   return {
+     emoji:match?match[1]:"📘",
+     word:match?match[2]:parts[0],
+     meaning:parts[1],
+     spelling:(match?match[2]:parts[0]).toLowerCase().split("").join("-"),
+     sentence:hardSentences[si][wi]
+   };
+  });
+
+  return {topic,words};
+ });
+}
+
+const KEY="wordsteps_progress_v1";
+
+let saved=JSON.parse(localStorage.getItem(KEY)||"null")||{
+  name:"Student",
+  completed:{},
+  scores:{}
+};
+
+let screen="welcome",
+    level="easy",
+    step=0,
+    phaseIndex=0,
+    quizIndex=0,
+    score=0,
+    wrong=[],
+    selected=null,
+    feedback=null,
+    quizWords=[];
+
+function persist(){
+  localStorage.setItem(KEY,JSON.stringify(saved));
+}
+
+function totalDone(){
+  return Object.values(saved.completed).filter(Boolean).length;
+}
+
+function pct(){
+  return Math.round(totalDone()/30*100);
+}
+
+function key(l,s){
+  return l+"-"+s;
+}
+
+function unlocked(l,s){
+  return s===0||!!saved.completed[key(l,s-1)];
+}
+
+function toast(msg){
+  const t=document.createElement("div");
+  t.className="toast";
+  t.textContent=msg;
+  document.body.append(t);
+  setTimeout(()=>t.remove(),1500);
+}
+
+function speak(word){
+  if(!("speechSynthesis"in window)){
+    toast("Audio is not supported in this browser.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang="en-US";
+  u.rate=.82;
+
+  speechSynthesis.speak(u);
+}
+
+function shuffle(a){
+  return [...a].sort(()=>Math.random()-.5);
+}
+
+function header(title,sub=""){
+  return `
+    <div class="row">
+      <div>
+        <h2>${title}</h2>
+        <div class="muted">${sub}</div>
+      </div>
+      <button class="outline" onclick="goMenu()">⌂ Menu</button>
+    </div>
+  `;
+}function render(){
+
+ document.getElementById("userLabel").textContent=
+   saved.name&&screen!=="welcome"?"Hi, "+saved.name+"!":"";
+
+ const app=document.getElementById("app");
+
+ if(screen==="welcome"){
+
+  app.innerHTML=`
+  <div class="card welcome center">
+    <div class="fox">🦊📗</div>
+    <h1>Word<span style="color:var(--green)">Steps</span></h1>
+    <p class="tagline">Small Steps, Big Progress</p>
+    <p>Learn English vocabulary one small step at a time!</p>
+
+    <div class="nickname">
+      <input id="nickname" maxlength="18"
+      placeholder="Enter your nickname"
+      value="${saved.name==="Student"?"":saved.name}">
+
+      <button class="primary" onclick="start()">
+        Get Started →
+      </button>
+    </div>
+
+    <button class="light" onclick="start(true)">
+      Continue as Student
+    </button>
+
+    <p class="muted" style="margin:16px 0 0;font-size:.85rem">
+      Your learning progress is saved on this device.
+    </p>
+  </div>`;
+
+  return;
+ }
+
+ if(screen==="menu"){
+
+  app.innerHTML=`
+  ${header("Welcome to WordSteps","Choose a level and keep learning!")}
+
+  <div class="card" style="margin:16px 0">
+    <div class="row">
+      <strong>🌟 Your overall progress</strong>
+      <strong>${pct()}%</strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${pct()}%"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <b>${totalDone()}/30</b><br>
+        <small>Steps completed</small>
+      </div>
+
+      <div class="stat">
+        <b>${totalDone()*10}/300</b><br>
+        <small>Words practised</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    ${levels.map(l=>`
+      <div class="card level ${l}">
+        <div class="symbol">${icons[l]}</div>
+        <h2>${titles[l]}</h2>
+
+        <p class="muted">
+          ${l==="easy"?"Everyday words and objects":
+          l==="medium"?"Useful words for daily life":
+          "Feelings, ideas and vocabulary in context"}
+        </p>
+
+        <div class="row">
+          <small>${levelsDone(l)}/10 steps completed</small>
+          <b>${Math.round(levelsDone(l)*10)}%</b>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"
+          style="width:${levelsDone(l)*10}%"></div>
+        </div>
+
+        <button class="primary" onclick="openLevel('${l}')">
+          Choose ${titles[l]} →
+        </button>
+      </div>
+    `).join("")}
+  </div>
+
+  <div class="center" style="margin-top:18px">
+    <button class="green" onclick="showProgress()">
+      📊 My Progress
+    </button>
+  </div>`;
+
+  return;
+ }
+
+ if(screen==="steps"){
+
+  const d=data[level];
+
+  app.innerHTML=`
+  ${header(titles[level]+" Level",
+  "Complete each step to unlock the next one.")}
+
+  <div class="card" style="margin-top:15px">
+
+    <div class="row">
+      <b>${levelsDone(level)}/10 steps completed</b>
+      <span class="badge">${icons[level]} ${titles[level]}</span>
+    </div>
+
+    <div class="progress-track" style="margin-top:10px">
+      <div class="progress-fill"
+      style="width:${levelsDone(level)*10}%"></div>
+    </div>
+
+    <div class="steps">
+      ${d.map((st,i)=>`
+        <button class="step
+        ${saved.completed[key(level,i)]?"done":""}
+        ${!unlocked(level,i)?"locked":""}"
+
+        ${unlocked(level,i)?
+        `onclick="beginStep(${i})"`:"disabled"}>
+
+          <strong>
+            ${saved.completed[key(level,i)]?"✅":
+            unlocked(level,i)?"🔓":"🔒"}
+            Step ${i+1}
+          </strong>
+
+          <span>${st.topic}</span>
+
+          <small>
+            ${saved.completed[key(level,i)]?"Completed":
+            unlocked(level,i)?"10 words · Start learning":
+            "Complete previous step first"}
+          </small>
+        </button>
+      `).join("")}
+    </div>
+  </div>`;
+
+  return;
+ }
+
+ if(screen==="learn"){
+
+  const words=data[level][step].words;
+  const w=words[phaseIndex];
+
+  app.innerHTML=`
+  ${header("Learn with Pictures",
+  `${titles[level]} · Step ${step+1}: ${data[level][step].topic}`)}
+
+  <div class="card flash">
+
+    <div class="row">
+      <span class="badge">WORD ${phaseIndex+1} / 10</span>
+      <span class="muted">${Math.round((phaseIndex+1)*10)}% viewed</span>
+    </div>
+
+    <div class="progress-track" style="margin-top:12px">
+      <div class="progress-fill"
+      style="width:${(phaseIndex+1)*10}%"></div>
+    </div>
+
+    <div class="word-art">${w.emoji}</div>
+    <div class="word">${w.word}</div>
+
+    <button class="light" onclick="speak(${JSON.stringify(w.word)})">
+      🔊 Listen to pronunciation
+    </button>
+
+    <h3 style="margin-top:17px">Meaning</h3>
+    <p>${w.meaning}</p>
+
+    <h3>Spelling</h3>
+    <p class="spelling">${w.spelling}</p>
+
+    <div class="actions">
+      <button class="outline" onclick="goSteps()">
+        Exit lesson
+      </button>
+
+      <button class="primary" onclick="nextLearn()">
+        ${phaseIndex===9?"Start Quiz →":"Next →"}
+      </button>
+    </div>
+  </div>`;
+
+  return;
+ } if(screen==="quiz"){
+
+  const w=quizWords[quizIndex];
+  const opts=currentOptions(w);
+
+  app.innerHTML=`
+  ${header("Vocabulary Quiz",
+  `${titles[level]} · Step ${step+1} · Question ${quizIndex+1}/10`)}
+
+  <div class="card quiz">
+
+    <div class="row">
+      <span class="badge">QUESTION ${quizIndex+1} / 10</span>
+      <b>⭐ ${score} points</b>
+    </div>
+
+    <div class="progress-track" style="margin:12px 0">
+      <div class="progress-fill" style="width:${quizIndex*10}%"></div>
+    </div>
+
+    ${level==="hard"?
+      `<p class="prompt">CHOOSE THE CORRECT WORD!</p>
+      <h2 style="line-height:1.5">${w.sentence}</h2>`:
+
+      `<p class="prompt">CHOOSE THE CORRECT ANSWER!</p>
+      <div class="question-art">${w.emoji}</div>
+      <h3>What is this in English?</h3>`
+    }
+
+    <div class="options">
+      ${opts.map((o,i)=>`
+        <button class="option"
+        ${selected!==null?"disabled":""}
+        onclick="answer(${JSON.stringify(o.word)})">
+
+          <b>${"ABCD"[i]}.</b> ${o.word}
+        </button>
+      `).join("")}
+    </div>
+
+    ${feedback?`
+      <div class="feedback ${feedback.ok?"good":"bad"}">
+
+        <b>
+          ${feedback.ok?
+          "✅ CORRECT! Your answer is right.":
+          "❌ Incorrect."}
+        </b>
+
+        ${feedback.ok?
+          `<p>Great work! Keep going.</p>`:
+          `<p>The correct answer is: <b>${w.word}</b></p>
+          <p>💡 Hint: ${w.meaning}</p>`
+        }
+
+        <div class="actions">
+          <button class="green" onclick="nextQuestion()">
+            Next →
+          </button>
+        </div>
+      </div>
+    `:""}
+
+  </div>`;
+
+  if(feedback){
+    const buttons=app.querySelectorAll(".option");
+
+    buttons.forEach(b=>{
+      if(b.textContent.includes(w.word))
+        b.classList.add("correct");
+      else if(b.textContent.includes(selected))
+        b.classList.add("wrong");
+    });
+  }
+
+  return;
+ }
+
+ if(screen==="result"){
+
+  const pctScore=score*10;
+  const done=saved.completed[key(level,step)];
+
+  app.innerHTML=`
+  ${header("Step Complete!",
+  `${titles[level]} · Step ${step+1}: ${data[level][step].topic}`)}
+
+  <div class="card flash center">
+
+    <div class="fox celebrate">🦊</div>
+    <div style="font-size:54px">🏅</div>
+
+    <h2>Your Score</h2>
+    <div class="score">${score} / 10</div>
+
+    <p>
+      <b>
+        ${score>=9?"Excellent!":
+        score>=7?"Great job!":"Good effort!"}
+      </b>
+      You did amazing work. Keep practising!
+    </p>
+
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${pctScore}%"></div>
+    </div>
+
+    ${wrong.length?`
+      <h3 style="margin-top:22px">📖 Review Wrong Answers</h3>
+
+      <ul class="review-list">
+        ${wrong.map(w=>`
+          <li><b>${w.word}</b> — ${w.meaning}</li>
+        `).join("")}
+      </ul>
+    `:`
+      <p class="green" style="padding:10px;border-radius:12px">
+        🎉 Perfect review! You got every answer right.
+      </p>
+    `}
+
+    <div class="actions">
+      <button class="green" onclick="retry()">
+        ↻ Retry Step
+      </button>
+
+      ${step<9?
+      `<button class="primary" onclick="continueNext()">
+        Continue to Next Step →
+      </button>`:
+      `<button class="primary" onclick="goSteps()">
+        Back to Steps →
+      </button>`}
+
+      <button class="outline" onclick="goMenu()">
+        Back to Menu
+      </button>
+    </div>
+
+  </div>`;
+
+  return;
+ }
+
+ if(screen==="progress"){
+
+  app.innerHTML=`
+  ${header("My Progress",
+  "Every small step makes a big difference!")}
+
+  <div class="card" style="margin-top:15px">
+
+    <div class="center">
+      <div class="score">${pct()}%</div>
+      <b>Overall completion</b>
+    </div>
+
+    <div class="progress-track" style="margin:12px 0 20px">
+      <div class="progress-fill" style="width:${pct()}%"></div>
+    </div>
+
+    <div class="grid">
+      ${levels.map(l=>`
+        <div class="stat">
+          <h3>${icons[l]} ${titles[l]}</h3>
+          <b>${levelsDone(l)} / 10 steps</b>
+
+          <div class="progress-track" style="margin-top:8px">
+            <div class="progress-fill"
+            style="width:${levelsDone(l)*10}%"></div>
+          </div>
+
+          <small>
+            ${levelsDone(l)===10?"Level completed":
+            levelsDone(l)>0?"Keep going!":"Ready to start"}
+          </small>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <b>${totalDone()}</b><br>
+        <small>Steps completed</small>
+      </div>
+
+      <div class="stat">
+        <b>${totalDone()*10}</b><br>
+        <small>Words practised</small>
+      </div>
+
+      <div class="stat">
+        <b>${levels.filter(l=>levelsDone(l)===10).length}</b><br>
+        <small>Levels completed</small>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" onclick="goMenu()">
+        Back to Menu
+      </button>
+
+      <button class="outline" onclick="resetProgress()">
+        Reset my progress
+      </button>
+    </div>
+
+  </div>`;
+ }
+}function levelsDone(l){
+  return data[l].filter((_,i)=>saved.completed[key(l,i)]).length;
+}
+
+function start(guest=false){
+  const n=document.getElementById("nickname").value.trim();
+
+  saved.name=guest||!n?"Student":n;
+
+  persist();
+  screen="menu";
+  render();
+}
+
+function goMenu(){
+  screen="menu";
+  render();
+}
+
+function openLevel(l){
+  level=l;
+  screen="steps";
+  render();
+}
+
+function goSteps(){
+  screen="steps";
+  render();
+}
+
+function beginStep(i){
+  if(!unlocked(level,i))return;
+
+  step=i;
+  phaseIndex=0;
+  screen="learn";
+
+  render();
+}
+
+function nextLearn(){
+  if(phaseIndex<9){
+    phaseIndex++;
+    render();
+  }else{
+    quizWords=shuffle(data[level][step].words);
+    quizIndex=0;
+    score=0;
+    wrong=[];
+    selected=null;
+    feedback=null;
+    screen="quiz";
+
+    render();
+  }
+}
+
+function currentOptions(w){
+  const pool=data[level][step].words.filter(
+    x=>x.word!==w.word
+  );
+
+  return shuffle([w,...shuffle(pool).slice(0,3)]);
+}
+
+function answer(word){
+  if(selected!==null)return;
+
+  selected=word;
+
+  const w=quizWords[quizIndex];
+  const ok=word===w.word;
+
+  feedback={ok};
+
+  if(ok){
+    score++;
+    beep(true);
+  }else{
+    wrong.push(w);
+    beep(false);
+  }
+
+  render();
+}
+
+function nextQuestion(){
+  if(quizIndex<9){
+    quizIndex++;
+    selected=null;
+    feedback=null;
+    render();
+  }else{
+    saved.completed[key(level,step)]=true;
+    saved.scores[key(level,step)]=score;
+
+    persist();
+
+    screen="result";
+    beep(true);
+    render();
+  }
+}
+
+function continueNext(){
+  if(step<9){
+    step++;
+    beginStep(step);
+  }else{
+    goSteps();
+  }
+}
+
+function retry(){
+  beginStep(step);
+}
+
+function showProgress(){
+  screen="progress";
+  render();
+}
+
+function resetProgress(){
+  if(confirm("Reset all WordSteps progress on this device? This cannot be undone.")){
+    saved.completed={};
+    saved.scores={};
+
+    persist();
+    toast("Progress reset.");
+    render();
+  }
+}
+
+function beep(ok){
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;
+
+    if(!C)return;
+
+    const c=new C();
+    const o=c.createOscillator();
+    const g=c.createGain();
+
+    o.connect(g);
+    g.connect(c.destination);
+
+    o.frequency.value=ok?660:220;
+
+    g.gain.setValueAtTime(.08,c.currentTime);
+
+    g.gain.exponentialRampToValueAtTime(
+      .001,
+      c.currentTime+.18
+    );
+
+    o.start();
+    o.stop(c.currentTime+.18);
+
+  }catch(e){}
+}
+
+render();
+</script>
+</body>
+</html>
